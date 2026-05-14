@@ -1,0 +1,48 @@
+{
+  "name": "Implement a focused repository change",
+  "domain": "coding",
+  "description": "Use Codex CLI to inspect a repository, implement a small focused change, and verify it with the appropriate checks.",
+  "inputs": [
+    {
+      "key": "task",
+      "type": "string",
+      "value": "Implement the requested repository change while following local project instructions."
+    },
+    {
+      "key": "repository_path",
+      "type": "string",
+      "value": "/path/to/your/repo"
+    },
+    {
+      "key": "required_behavior",
+      "type": "array",
+      "value": [
+        "read project instructions first",
+        "keep changes focused",
+        "run type check or tests",
+        "summarize changed files and risks"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "key": "implementation",
+      "matcher": "contains",
+      "value": "changed"
+    },
+    {
+      "key": "verification",
+      "matcher": "contains",
+      "value": "npx tsc --noEmit"
+    },
+    {
+      "key": "summary",
+      "matcher": "contains",
+      "value": "risks"
+    }
+  ],
+  "difficulty": "medium",
+  "tags": ["codex-cli", "coding", "repository-task"],
+  "created_at": "2026-05-14T00:00:00.000Z"
+}
+

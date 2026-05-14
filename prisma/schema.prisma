@@ -1,0 +1,75 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Strategy {
+  id                String            @id
+  name              String
+  version           String
+  domain            String
+  loop_steps        String
+  parameters        String
+  metadata          String
+  is_archived       Boolean           @default(false)
+  parent_version_id String?
+  created_at        DateTime          @default(now())
+  updated_at        DateTime          @updatedAt
+  experiments       Experiment[]
+  versions          StrategyVersion[]
+}
+
+model Scenario {
+  id               String       @id
+  name             String
+  domain           String
+  description      String
+  inputs           String
+  expected_outputs String
+  difficulty       String       @default("medium")
+  tags             String
+  created_at       DateTime     @default(now())
+  experiments      Experiment[]
+}
+
+model Experiment {
+  id           String             @id
+  strategy_id  String
+  scenario_id  String
+  config       String
+  status       String             @default("pending")
+  created_at   DateTime           @default(now())
+  started_at   DateTime?
+  completed_at DateTime?
+  error        String?
+  strategy     Strategy           @relation(fields: [strategy_id], references: [id])
+  scenario     Scenario           @relation(fields: [scenario_id], references: [id])
+  results      ExperimentResult[]
+}
+
+model ExperimentResult {
+  id            String     @id
+  experiment_id String
+  metrics       String
+  trace         String
+  duration_ms   Int
+  passed        Boolean    @default(false)
+  created_at    DateTime   @default(now())
+  experiment    Experiment @relation(fields: [experiment_id], references: [id])
+}
+
+model StrategyVersion {
+  id          String   @id
+  strategy_id String
+  version     String
+  snapshot    String
+  diff        String?
+  message     String   @default("")
+  created_at  DateTime @default(now())
+  created_by  String   @default("system")
+  strategy    Strategy @relation(fields: [strategy_id], references: [id])
+}

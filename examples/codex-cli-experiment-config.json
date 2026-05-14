@@ -1,0 +1,17 @@
+{
+  "max_iterations": 1,
+  "timeout_ms": 180000,
+  "seed": 42,
+  "dry_run": false,
+  "verbose_trace": true,
+  "scenario_overrides": {
+    "executor": "codex-cli",
+    "codex_cli": {
+      "cwd": "/path/to/your/repo",
+      "model": "gpt-5.2",
+      "sandbox": "workspace-write",
+      "approval_policy": "never"
+    }
+  }
+}
+
